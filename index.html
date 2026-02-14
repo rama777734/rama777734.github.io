@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la mas bonita ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --rojo-pasion: #b71c1c;
+            --rosa-lacre: #ff4d6d;
+            --crema-papel: #fff9eb;
+            --dorado: #d4af37;
+            --fondo: #fff0f3;
+            --gradiente-amor: linear-gradient(135deg, #ff4d6d 0%, #b71c1c 100%);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--fondo);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hidden { display: none !important; }
+
+        .heart-bg {
+            position: fixed; top: -10%; font-size: 20px;
+            color: rgba(255, 77, 109, 0.2);
+            z-index: -1; animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #custom-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 25px;
+            text-align: center; max-width: 300px; width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        #login-container { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 50px 40px; 
+            border-radius: 40px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1); 
+            text-align: center;
+            max-width: 380px; width: 90%; 
+            z-index: 1000;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+        #login-container h2 { font-family: 'Dancing Script', cursive; color: var(--rojo-pasion); font-size: 2.8rem; margin-bottom: 10px; }
+        
+        #login-container input { 
+            padding: 16px; width: 100%; 
+            border: 2px solid #ffeef2; 
+            border-radius: 20px; outline: none; text-align: center;
+            box-sizing: border-box; font-size: 1rem; margin: 25px 0;
+            transition: 0.3s;
+            background: #fffafa;
+        }
+        #login-container input:focus { border-color: var(--rosa-lacre); box-shadow: 0 0 15px rgba(255, 77, 109, 0.1); }
+
+        .btn-entrar {
+            width: 100%; 
+            background: var(--gradiente-amor); 
+            color: white;
+            border: none; 
+            padding: 18px; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(183, 28, 28, 0.3);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-entrar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(183, 28, 28, 0.4);
+            filter: brightness(1.1);
+        }
+        .btn-entrar:active { transform: translateY(0); }
+
+        .section { 
+            display: flex; flex-direction: column; align-items: center; 
+            width: 95%; max-width: 1200px; padding: 40px 0;
+            animation: fadeIn 0.8s ease; text-align: center;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .envelope-wrapper { position: relative; width: 320px; height: 220px; background: var(--rojo-pasion); border-radius: 0 0 15px 15px; cursor: pointer; margin: 20px auto; }
+        .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 110px solid #d32f2f; transform-origin: top; transition: 0.6s; z-index: 30; }
+        .seal { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--dorado); border-radius: 50%; z-index: 40; display: flex; align-items: center; justify-content: center; color: white; }
+        .letter { position: absolute; top: 10%; left: 5%; width: 90%; height: 100%; background: var(--crema-papel); padding: 20px; box-sizing: border-box; transition: 0.8s; z-index: 5; opacity: 0.5; }
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 5; }
+        .envelope-wrapper.open .letter { opacity: 1; transform: scale(1.1) translateY(-100px); z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .pocket { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: #e53935; clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%); z-index: 20; border-radius: 0 0 15px 15px; }
+
+        .grid-momentos { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px; 
+            width: 100%; 
+            max-width: 1100px; 
+            margin: 30px 0; 
+        }
+        .photo-card { height: 300px; perspective: 1000px; cursor: pointer; }
+        .photo-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .photo-card.revealed .photo-inner { transform: rotateY(180deg); }
+        .photo-front, .photo-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .photo-front { background: var(--rosa-lacre); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; }
+        .photo-back { background: white; transform: rotateY(180deg); padding: 8px; box-sizing: border-box; }
+        .photo-back img { width: 100%; height: 220px; object-fit: cover; border-radius: 15px; }
+        .photo-back p { font-family: 'Dancing Script', cursive; font-size: 1.1rem; margin-top: 10px; }
+
+        @media (max-width: 768px) { .grid-momentos { grid-template-columns: repeat(2, 1fr); } }
+
+        .btn-lindo { background: var(--gradiente-amor); color: white; border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px; }
+        .btn-lindo:hover { transform: scale(1.05); }
+
+        .card-container { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 500px; }
+        .quiz-opt { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #eee; border-radius: 15px; cursor: pointer; text-align: left; }
+        .cupon { border: 2px dashed var(--dorado); padding: 20px; border-radius: 20px; margin: 15px 0; background: #fffdf9; }
+    </style>
+</head>
+<body>
+
+    <div id="custom-modal" class="hidden">
+        <div class="modal-content">
+            <h3 id="modal-title" style="color: var(--rojo-pasion); font-family: 'Dancing Script'; font-size: 2rem; margin-bottom: 10px;">¡Muy bien!</h3>
+            <p id="modal-text" style="color: #555; margin-bottom: 20px;"></p>
+            <button class="btn-lindo" onclick="closeModal()">Continuar</button>
+        </div>
+    </div>
+
+    <div id="login-container">
+        <h2>Hola mi vida ❤️</h2>
+        <p style="color: #888; font-size: 0.9rem;">Ingresa nuestra clave secreta</p>
+        <input type="password" id="password" placeholder="Clave secreta...">
+        <button class="btn-entrar" onclick="checkLogin()">Abrir mi Corazón</button>
+    </div>
+
+    <div id="sec-carta" class="section hidden">
+        <h1 class="header-title">Hola de nuevo mi amor</h1>
+        <div class="envelope-wrapper" id="envelope" onclick="toggleLetter()">
+            <div class="flap"></div><div class="seal">❦</div>
+            <div class="letter">
+                <h4 style="color:var(--rojo-pasion); margin:0;">Mi Ani,</h4>
+                <p style="font-size:0.8rem;">Gracias por cada momento compartido, por hacerme sentir de lo mejor siempre, por tanto amor sin limite y por apoyarme en todo. Sos una gran persona que llena mis dias de amor, y me llena de esa paz que siempre necesito. ¡Espero que disfrutes tu regalo!</p>
+            </div>
+            <div class="pocket"></div>
+        </div>
+        <div class="card-container" style="margin-top: 50px;">
+            <div id="tiempo-juntos">Calculando...</div>
+        </div>
+        <button class="btn-lindo" onclick="showSection('sec-musica')">Siguiente 🎵</button>
+    </div>
+
+    <div id="sec-musica" class="section hidden">
+        <h2 class="header-title">Una cancioncita para vos</h2>
+        <iframe src="https://www.youtube.com/embed/MmOau-PMWJk?autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div>
+            <button class="btn-lindo" style="background:#888" onclick="showSection('sec-carta')">Atrás</button>
+            <button class="btn-lindo" onclick="showSection('sec-momentos')">Ver Momentos 📸</button>
+        </div>
+    </div>
+
+    <div id="sec-momentos" class="section hidden">
+        <h2 class="header-title">Nuestros Momentos</h2>
+        <div class="grid-momentos">
+            <div class="photo-card" onclick="revealPhoto(this)"><div class="photo-inner"><div class="photo-front">✨</div><div class="photo-back"><img src="aniramiegresodora.jpeg"><p>Nosotros juntitos</p></div></div></div>
+            <div class="photo-card" onclick="revealPhoto(this)"><div class="photo-inner"><div class="photo-front">💖</div><div class="photo-back"><img src="anisonrisatapada.jpeg"><p>Tu sonrisa, hermosa aunque la tapes</p></div></div></div>
+            <div class="photo-card" onclick="revealPhoto(this)"><div class="photo-inner"><div class="photo-front">🎁</div><div class="photo-back"><img src="anicomidita.jpeg"><p>Comiditas juntos (por muchas mas) </p></div></div></div>
+            <div class="photo-card" onclick="revealPhoto(this)"><div class="photo-inner"><div class="photo-front">🌹</div><div class="photo-back"><img src="anidormidit.jpeg"><p>Lo bonito que es sentirte durmiendo</p></div></div></div>
+        </div>
+        <div style="margin-top:20px;">
+            <button class="btn-lindo" style="background:#888" onclick="showSection('sec-musica')">Atrás</button>
+            <button class="btn-lindo" style="background:var(--dorado)" onclick="showSection('sec-sorpresas')">¡DESBLOQUEAR SORPRESAS! ✨</button>
+        </div>
+    </div>
+
+    <div id="sec-sorpresas" class="section hidden">
+        <h2 class="header-title">Sorpresas para vos</h2>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+            <div class="card-container" style="width:200px; cursor:pointer;" onclick="startQuiz()"><i>🎮</i><h3>Mini Quiz</h3></div>
+            <div class="card-container" style="width:200px; cursor:pointer;" onclick="showSection('sec-cupones')"><i>🎟️</i><h3>Cupones</h3></div>
+        </div>
+        <button class="btn-lindo" style="background:#888; margin-top:40px;" onclick="showSection('sec-momentos')">Regresar a fotos</button>
+    </div>
+
+    <div id="sec-quiz" class="section hidden">
+        <div class="card-container">
+            <div id="quiz-progress" style="font-size:0.8rem; color:#888; margin-bottom:10px;"></div>
+            <h3 id="quiz-question" style="color:var(--rojo-pasion)"></h3>
+            <div id="quiz-options"></div>
+        </div>
+    </div>
+
+    <div id="sec-cupones" class="section hidden">
+        <h2 class="header-title">Tus Cupones</h2>
+        <div class="card-container" style="max-width: 600px;">
+            <div class="cupon"><h3>Tomar un Helado 🍦</h3><button class="btn-lindo" onclick="redeem('¡Helado!', '¡Te invito a tomar un helado! ❤️')">Canjear</button></div>
+            <div class="cupon"><h3>Sesión de Masajes 💆‍♂️</h3><button class="btn-lindo" onclick="redeem('¡Lsto!', 'Cupón activado. Prepárate para recibir el mejor masaje ❤️')">Canjear</button></div>
+            <div class="cupon"><h3>Poema a mano ✍️</h3><button class="btn-lindo" onclick="redeem('¡Prometido!', 'Empezaré a escribirlo ahora mismo ❤️')">Canjear</button></div>
+        </div>
+        <button class="btn-lindo" style="background:#888; margin-top:20px;" onclick="showSection('sec-sorpresas')">Volver</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        const fechaInicio = new Date('2025-05-20T00:00:00'); 
+        function actualizarContador() {
+            const ahora = new Date();
+            const diff = ahora - fechaInicio;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('tiempo-juntos').innerHTML = `Llevamos juntos:<br><b style="font-size:1.5rem; color:var(--rojo-pasion)">${d}d ${h}h ${m}m ${s}s</b>`;
+        }
+        setInterval(actualizarContador, 1000);
+
+        function checkLogin() {
+            if (document.getElementById('password').value.toLowerCase() === "77777") {
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('sec-carta').classList.remove('hidden');
+                actualizarContador();
+                confetti({ particleCount: 150, spread: 70 });
+            } else { customAlert("Oops...", "Esa no es la clave secreta, intenta con nuestro numero favorito repetido 5 veces ❤️"); }
+        }
+
+        function toggleLetter() { document.getElementById('envelope').classList.toggle('open'); }
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function revealPhoto(el) {
+            if (!el.classList.contains('revealed')) {
+                el.classList.add('revealed');
+                confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
+            }
+        }
+
+        function customAlert(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+        function redeem(title, msg) {
+            confetti({ particleCount: 150, spread: 70 });
+            customAlert(title, msg);
+        }
+
+        let currentQ = 0;
+        const questions = [
+            { q: "¿Qué día comenzamos a hablar?", opts: ["20 de Mayo", "15 de Junio", "10 de Mayo"], correct: 0 },
+            { q: "¿Cuál es nuestro número en común?", opts: ["3", "7", "11"], correct: 1 },
+            { q: "¿Donde nos dimos nuestro primer beso?", opts: ["En una cancha de basquet", "En tu presentación de buzos", "En una plaza"], correct: 2 },
+            { q: "¿Cuál fue el primer regalo que te dí?", opts: ["Un poema y gomitas", "Una carta", "Un collar"], correct: 0 }
+        ];
+
+        function startQuiz() { currentQ = 0; showSection('sec-quiz'); loadQ(); }
+        function loadQ() {
+            const data = questions[currentQ];
+            document.getElementById('quiz-progress').innerText = `Pregunta ${currentQ + 1} de ${questions.length}`;
+            document.getElementById('quiz-question').innerText = data.q;
+            const cont = document.getElementById('quiz-options');
+            cont.innerHTML = "";
+            data.opts.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.className = "quiz-opt";
+                b.innerText = o;
+                b.onclick = () => {
+                    if(i === data.correct) {
+                        confetti({ particleCount: 100 });
+                        currentQ++;
+                        if(currentQ < questions.length) loadQ();
+                        else { redeem("¡Perfecto!", "¡Eres increíble! ❤️"); showSection('sec-sorpresas'); }
+                    } else { customAlert("¡Casi!", "Intenta de nuevo amor. 😜"); }
+                };
+                cont.appendChild(b);
+            });
+        }
+    </script>
+</body>
+</html>
